@@ -1,0 +1,84 @@
+/* src/components/Certificates/Certificates.module.css */
+.section {
+  padding: 100px 0 60px;
+  overflow: hidden;
+}
+
+.header {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  padding: 0 80px;
+}
+
+.rows { display: flex; flex-direction: column; gap: 14px; }
+
+.row { overflow: hidden; }
+
+.track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.trackLeft  { animation-name: scrollLeft; }
+.trackRight { animation-name: scrollRight; }
+
+.row:hover .track { animation-play-state: paused; }
+
+@keyframes scrollLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.cert {
+  flex-shrink: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+  transition: border-color 0.2s;
+  cursor: default;
+}
+
+.cert:hover { border-color: var(--purple); }
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.certText {
+  font-size: 0.72rem;
+  color: var(--text);
+  line-height: 1.4;
+  font-family: var(--font-mono);
+}
+
+.certText span {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.arrowWrap { text-align: center; margin-top: 40px; }
+.arrow {
+  display: inline-block;
+  font-size: 1.4rem;
+  color: var(--muted);
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}

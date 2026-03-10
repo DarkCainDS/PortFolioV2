@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #060810;
+  --surface: #0d1120;
+  --card: #111827;
+  --border: #1e2a40;
+  --cyan: #00f5d4;
+  --purple: #a855f7;
+  --pink: #f472b6;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Cursor */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.2s, height 0.2s, border-color 0.2s;
+  opacity: 0.5;
+}
+
+/* Scroll ring */
+#scroll-ring {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  width: 44px; height: 44px;
+}
+#scroll-ring svg { transform: rotate(-90deg); }
+#scroll-ring circle.track { fill: none; stroke: var(--border); stroke-width: 3; }
+#scroll-ring circle.progress {
+  fill: none; stroke: var(--cyan); stroke-width: 3;
+  stroke-dasharray: 125.6; stroke-dashoffset: 125.6;
+  stroke-linecap: round; transition: stroke-dashoffset 0.1s;
+}
+#scroll-pct {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--cyan);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#scroll-ring:hover #scroll-pct { opacity: 1; }
+#scroll-ring:hover circle.progress { stroke: var(--purple); }
+
+/* Shared utilities */
+.section-tag {
+  font-size: 0.65rem;
+  color: var(--cyan);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.accent {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--purple);
+}
+.divider {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  margin: 16px 0 0;
+  border-radius: 2px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(8px); }
+}
